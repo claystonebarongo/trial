@@ -1,0 +1,96 @@
+The next Kenyan general elections are scheduled for Monday, August 10, 2027 (the second Tuesday of August, as per the Constitution of Kenya 2010).a5a48f
+Here's a live countdown timer you can copy and save as an HTML file (e.g., kenya-2027-countdown.html) and open in any browser:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenya 2027 Elections Countdown</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #006400, #32CD32);
+            color: white;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 { font-size: 2.5em; }
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .box {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 100px;
+        }
+        .number {
+            font-size: 3em;
+            font-weight: bold;
+        }
+        .label {
+            font-size: 1em;
+            text-transform: uppercase;
+        }
+        .flag { font-size: 4em; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="flag">🇰🇪</div>
+        <h1>Kenya General Elections 2027</h1>
+        <p id="date">August 10, 2027</p>
+        <div class="countdown" id="countdown"></div>
+        <p>Second Tuesday of August • Voting 6 AM - 7 PM</p>
+    </div>
+
+    <script>
+        function countdown() {
+            const electionDate = new Date('2027-08-10T00:00:00Z').getTime();
+            const now = new Date().getTime();
+            const distance = electionDate - now;
+
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = '<div class="box"><span class="number">Election Day!</span></div>';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('countdown').innerHTML = `
+                <div class="box">
+                    <div class="number">${days}</div>
+                    <div class="label">Days</div>
+                </div>
+                <div class="box">
+                    <div class="number">${hours}</div>
+                    <div class="label">Hours</div>
+                </div>
+                <div class="box">
+                    <div class="number">${minutes}</div>
+                    <div class="label">Minutes</div>
+                </div>
+                <div class="box">
+                    <div class="number">${seconds}</div>
+                    <div class="label">Seconds</div>
+                </div>
+            `;
+        }
+        setInterval(countdown, 1000);
+        countdown();
+    </script>
+</body>
+</html>
+As of now (mid-June 2026), there are roughly 419 days remaining. The timer will update in real-time when you open the file.
+Let me know if you want a version with more details (e.g., voter registration info) or in a different format!
